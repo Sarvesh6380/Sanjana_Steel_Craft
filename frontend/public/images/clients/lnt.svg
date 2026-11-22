@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50" width="160" height="50">
+    <rect width="160" height="50" rx="8" fill="#004B87"/>
+    <circle cx="35" cy="25" r="14" fill="#FFFFFF"/>
+    <text x="35" y="30" fill="#004B87" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="900" text-anchor="middle">L&amp;T</text>
+    <text x="100" y="27" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" text-anchor="middle">L&amp;T ECC</text>
+    <text x="100" y="39" fill="#D1E4F5" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="600" text-anchor="middle" letter-spacing="1">CONSTRUCTION</text>
+  </svg>
