@@ -66,7 +66,7 @@ const projectSchema = z.object({
 
 async function sendNotification(row) {
   const recipient = (process.env.ENQUIRY_TO || 'shravanipanchal1408@gmail.com').trim();
-  const mailFrom = process.env.MAIL_FROM || 'SANJANA STEEL CRAFT <enquiry@sanjanasteelcraft.com>';
+  const mailFrom = process.env.MAIL_FROM || (process.env.SMTP_USER ? `"SANJANA STEEL CRAFT" <${process.env.SMTP_USER}>` : 'SANJANA STEEL CRAFT <enquiry@sanjanasteelcraft.com>');
   const enquiryTypeLabel = (row.enquiry_type || 'contact').toUpperCase();
   const subject = `[SANJANA STEEL CRAFT] New ${enquiryTypeLabel} Enquiry from ${row.name || 'Customer'}`;
   const now = new Date();
