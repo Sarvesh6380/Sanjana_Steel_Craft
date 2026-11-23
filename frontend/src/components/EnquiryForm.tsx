@@ -99,7 +99,7 @@ export default function EnquiryForm({
     try {
       await api(`/enquiries/${type}`, { method: 'POST', body: JSON.stringify(data) });
       setStatus('success');
-      setMessage('Thank you — your enquiry has been received. Our team will get back to you promptly.');
+      setMessage('Thank you! Your enquiry has been successfully submitted and forwarded directly to our engineering desk at SANJANA STEEL CRAFT. Our technical specialists will get back to you promptly.');
       form.reset();
     } catch (err) {
       setStatus('error');
@@ -114,30 +114,48 @@ export default function EnquiryForm({
       onSubmit={submit}
       className="grid gap-4 rounded-xl border border-[#E8E2F0] bg-white p-7 text-[#1A1025] shadow-lg md:grid-cols-2"
     >
+      <div className="md:col-span-2 border-b border-[#E8E2F0] pb-5 mb-1">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#38054B]/10 px-3 py-1 text-xs font-bold text-[#38054B] uppercase tracking-wider">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FFB800]"></span>
+            Direct Technical Inquiry
+          </span>
+          <span className="text-xs font-semibold text-[#5A5266]">
+            Response within 24 business hours
+          </span>
+        </div>
+        <h3 className="mt-3 text-2xl font-black text-[#1A1025]">
+          Request a Technical Consultation or Quote
+        </h3>
+        <p className="mt-1 text-sm text-[#5A5266] leading-relaxed">
+          Submit your project BOQ, structural specifications, or engineering requirements. Our technical specialists at SANJANA STEEL CRAFT will review and provide a comprehensive proposal.
+        </p>
+      </div>
+
       <label className="text-sm font-semibold">
         Your name *
-        <input required name="name" minLength={2} maxLength={100} className="field mt-2" placeholder="Full name" />
+        <input required name="name" minLength={2} maxLength={100} className="field mt-2" placeholder="e.g. Rahul Sharma" />
       </label>
       <label className="text-sm font-semibold">
-        Company
-        <input name="company" maxLength={120} className="field mt-2" placeholder="Company name" />
+        Company / Contractor
+        <input name="company" maxLength={120} className="field mt-2" placeholder="e.g. L&amp;T Construction / Shapoorji Pallonji" />
       </label>
       <label className="text-sm font-semibold">
         Business email *
-        <input required type="email" name="email" className="field mt-2" placeholder="you@company.com" />
+        <input required type="email" name="email" className="field mt-2" placeholder="e.g. r.sharma@domain.com" />
       </label>
       <label className="text-sm font-semibold">
         Phone number *
-        <input required name="phone" minLength={7} maxLength={25} className="field mt-2" placeholder="+91" />
+        <input required name="phone" minLength={7} maxLength={25} className="field mt-2" placeholder="+91 98765 43210" />
       </label>
       <label className="text-sm font-semibold">
-        Division / Requirement
-        <select name="division" className="field mt-2">
-          <option value="">Select a division / requirement</option>
+        Division / Scope *
+        <select name="division" required className="field mt-2">
+          <option value="">Select a division / scope</option>
           <option value="Safety Screening">Safety Screening (High-Rise Perimeter &amp; Fall Protection)</option>
-          <option value="Sanjana Structures">Sanjana Structures (Formwork &amp; Scaffolding Systems)</option>
-          <option value="Sanjana Metering">Sanjana Metering (Smart Meters &amp; IoT Infrastructure)</option>
-          <option value="General Technical Enquiry">General Technical / Project Enquiry</option>
+          <option value="Sanjana Structures">Sanjana Structures (Formwork &amp; Heavy Infrastructure)</option>
+          <option value="Sanjana Metering">Sanjana Metering (Smart Meters &amp; IoT Box Solutions)</option>
+          <option value="Custom Steel Fabrication">Custom Steel Fabrication / OEM Technical Consultation</option>
         </select>
       </label>
       <label className="text-sm font-semibold">
@@ -147,11 +165,11 @@ export default function EnquiryForm({
           maxLength={160}
           className="field mt-2"
           defaultValue={product ? `Quote for ${product}` : ''}
-          placeholder={type === 'quote' ? 'Product / service required' : 'How can we help?'}
+          placeholder={type === 'quote' ? 'e.g. Formwork quote for Metro Line project' : 'e.g. Inquiry for 35-storey safety screen system'}
         />
       </label>
       <label className="md:col-span-2 text-sm font-semibold">
-        Message *
+        Project Details &amp; Specifications *
         <textarea
           required
           name="message"
@@ -159,7 +177,7 @@ export default function EnquiryForm({
           maxLength={4000}
           rows={5}
           className="field mt-2"
-          placeholder="Tell us about your requirements..."
+          placeholder="Specify project location, scope of work, technical specifications, tonnage/volume, or timeline requirements..."
         />
       </label>
       <div className="hidden" aria-hidden="true">
@@ -173,18 +191,18 @@ export default function EnquiryForm({
           <div ref={captchaRef} />
         </div>
       )}
-      <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
+      <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2">
         <p className="text-xs text-[#5A5266]">
-          By submitting, you agree that our team may contact you regarding this enquiry.
+          By submitting, you agree that SANJANA STEEL CRAFT engineering team may contact you regarding this enquiry.
         </p>
         <button disabled={busy} className="btn btn-gold disabled:opacity-50">
-          {busy ? 'Submitting…' : 'Send Enquiry'} →
+          {busy ? 'Submitting to Engineering Desk…' : 'Submit Technical Enquiry →'}
         </button>
       </div>
       {message && (
         <p
           role="status"
-          className={`md:col-span-2 rounded-md p-3 text-sm font-semibold ${
+          className={`md:col-span-2 rounded-md p-4 text-sm font-semibold ${
             status === 'error'
               ? 'bg-[#FDF2F2] text-[#991B1B] border border-[#FCA5A5]'
               : 'bg-[#EDF8EF] text-[#236B32] border border-[#86EFAC]'
