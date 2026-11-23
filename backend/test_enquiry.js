@@ -3,13 +3,13 @@
  * Run: node test_enquiry.js
  */
 const payload = {
-  name: "Vikram Singhania",
-  company: "Apex Infrastructure & Engineering",
-  email: "vikram.s@apexinfra.example.com",
-  phone: "+91 98201 12345",
-  division: "Safety Screening",
-  subject: "Requirement for 42-Storey Residential Perimeter Safety Screens",
-  message: "We require high-rise perimeter safety screens with integrated working platforms and debris nets for our upcoming commercial tower project in Worli, Mumbai. Please provide technical specifications and commercial proposal.",
+  name: "Arjun Mehta",
+  company: "Godrej Properties",
+  email: "arjun.m@godrejproperties.example.com",
+  phone: "+91 98200 55432",
+  division: "Sanjana Structures",
+  subject: "Inquiry for Heavy Slab Formwork",
+  message: "We would like to request technical details and a quote for modular formwork panels for our new residential high-rise project.",
   captchaToken: "cf-turnstile-test-pass-token"
 };
 
