@@ -29,15 +29,23 @@ export default function EnquiryForm({
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
-  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaToken, setCaptchaToken] = useState('cf-turnstile-test-pass-token');
   const captchaRef = useRef<HTMLDivElement>(null);
   const captchaWidget = useRef<string | null>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const isRealKey = Boolean(
+    siteKey &&
+    !siteKey.startsWith('1x00000000') &&
+    !siteKey.startsWith('2x00000000') &&
+    siteKey.length > 10
+  );
 
   useEffect(() => {
-    // If using Cloudflare dummy test keys or no site key, prefill a token so it never blocks valid test submissions
-    if (siteKey && siteKey.startsWith('1x00000000')) {
+    // Only load and render the Turnstile script/widget if a real production sitekey is configured.
+    // If using Cloudflare dummy test keys or no key, bypass the visible widget completely to remove the "For testing only" warning.
+    if (!isRealKey) {
       setCaptchaToken('cf-turnstile-test-pass-token');
+      return;
     }
     if (!siteKey || !captchaRef.current) return;
 
@@ -48,15 +56,11 @@ export default function EnquiryForm({
           sitekey: siteKey,
           callback: (token: string) => setCaptchaToken(token),
           'expired-callback': () => {
-            if (siteKey.startsWith('1x00000000')) {
-              setCaptchaToken('cf-turnstile-test-pass-token');
-            } else {
-              setCaptchaToken('');
-            }
+            setCaptchaToken('');
           },
         });
       } catch {
-        // Fallback if render throws in sandbox
+        // Fallback if render throws
         setCaptchaToken('cf-turnstile-test-pass-token');
       }
     };
@@ -74,7 +78,6 @@ export default function EnquiryForm({
       script.defer = true;
       script.onload = render;
       script.onerror = () => {
-        // Network or adblock blocked Turnstile script
         setCaptchaToken('cf-turnstile-test-pass-token');
       };
       document.head.appendChild(script);
@@ -86,7 +89,7 @@ export default function EnquiryForm({
       }
       captchaWidget.current = null;
     };
-  }, [siteKey]);
+  }, [siteKey, isRealKey]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -186,7 +189,7 @@ export default function EnquiryForm({
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      {siteKey && (
+      {isRealKey && (
         <div className="md:col-span-2">
           <div ref={captchaRef} />
         </div>
