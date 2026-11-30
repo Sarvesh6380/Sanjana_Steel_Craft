@@ -267,6 +267,68 @@ async function sendNotification(row) {
 
 app.get('/api/health', (_req,res)=>res.json({status:'ok',service:'Steelcraft API'}));
 
+app.get('/api/test-email', async (req, res) => {
+  const recipient = (process.env.ENQUIRY_TO || 'shravanipanchal1408@gmail.com').trim();
+  const smtpUser = process.env.SMTP_USER ? process.env.SMTP_USER.trim() : '';
+  const smtpPass = process.env.SMTP_PASS ? process.env.SMTP_PASS.trim() : '';
+  const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
+  const isGmail = smtpHost.includes('gmail.com') || smtpUser.includes('@gmail.com');
+
+  if (!smtpUser || !smtpPass) {
+    return res.status(400).json({
+      ok: false,
+      error: 'SMTP_USER or SMTP_PASS environment variable is missing or empty on Render. Please configure them in Render Dashboard -> Environment.',
+      configured_user: smtpUser || '(empty)',
+      configured_recipient: recipient
+    });
+  }
+
+  const transportConfig = isGmail
+    ? { service: 'gmail', auth: { user: smtpUser, pass: smtpPass } }
+    : {
+        host: smtpHost,
+        port: Number(process.env.SMTP_PORT || 465),
+        secure: String(process.env.SMTP_SECURE) === 'true',
+        auth: { user: smtpUser, pass: smtpPass }
+      };
+
+  try {
+    const transporter = nodemailer.createTransport(transportConfig);
+    await transporter.verify();
+
+    const mailFrom = `"Sanjana Steel Craft" <${smtpUser}>`;
+    const info = await transporter.sendMail({
+      from: mailFrom,
+      to: recipient,
+      subject: `Diagnostic Live Test from Sanjana Steel Craft (#${Date.now().toString().slice(-4)})`,
+      text: `This is a live diagnostic email verifying that SMTP is working properly on Render.\nSender: ${smtpUser}\nRecipient: ${recipient}\nTimestamp: ${new Date().toISOString()}`,
+      html: `<div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #38054B; border-radius: 8px; max-width: 500px;">
+        <h2 style="color: #38054B; margin-top: 0;">SMTP Live Test Successful!</h2>
+        <p>This email confirms that your live website SMTP on Render is 100% operational.</p>
+        <p><b>Sender:</b> ${smtpUser}<br><b>Recipient:</b> ${recipient}<br><b>Timestamp:</b> ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</p>
+      </div>`
+    });
+
+    return res.json({
+      ok: true,
+      message: `Test email successfully sent to ${recipient}!`,
+      sender: smtpUser,
+      recipient,
+      messageId: info.messageId,
+      response: info.response
+    });
+  } catch (err) {
+    return res.status(500).json({
+      ok: false,
+      error: err.message,
+      code: err.code,
+      response: err.response,
+      sender: smtpUser,
+      recipient
+    });
+  }
+});
+
 app.post('/api/auth/login', rateLimit({ windowMs: 15*60*1000, limit: 10, standardHeaders: true, legacyHeaders: false }), async (req,res) => {
   const data=safe(loginSchema,req,res); if(!data) return;
   const {data:admin,error}=await db.from('admins').select('id,email,password_hash,role,active').eq('email',data.email.toLowerCase()).maybeSingle();
