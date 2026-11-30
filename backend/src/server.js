@@ -94,6 +94,8 @@ async function sendNotification(row) {
 
   const now = new Date();
   const formattedTime = now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+  const senderDomain = smtpUser && smtpUser.includes('@') ? smtpUser.split('@')[1] : 'gmail.com';
+  const messageId = `<inquiry.${Date.now()}.${Math.random().toString(36).substring(2, 9)}@${senderDomain}>`;
 
   const textBody = [
     `Hi Team,`,
