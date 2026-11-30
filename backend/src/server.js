@@ -216,20 +216,48 @@ async function sendNotification(row) {
     console.warn('[EMAIL DISPATCH LOG WARN]', logErr.message);
   }
 
+  // If RESEND_API_KEY is provided, send via Resend HTTPS API (Port 443 - never blocked by cloud firewalls)
+  if (process.env.RESEND_API_KEY) {
+    try {
+      const resendFrom = process.env.RESEND_FROM || 'Sanjana Steel Craft <onboarding@resend.dev>';
+      const resendRes = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${process.env.RESEND_API_KEY.trim()}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: resendFrom,
+          to: [recipient],
+          reply_to: cleanEmail && cleanEmail.includes('@') ? cleanEmail : undefined,
+          subject,
+          text: textBody,
+          html: htmlBody
+        })
+      });
+      const resendData = await resendRes.json();
+      if (resendRes.ok) {
+        console.log(`[EMAIL DISPATCH SUCCESS] Sent via Resend HTTPS API to ${recipient} (id: ${resendData.id})`);
+        return;
+      } else {
+        console.error(`[EMAIL DISPATCH RESEND ERROR]`, resendData);
+      }
+    } catch (resendErr) {
+      console.error(`[EMAIL DISPATCH RESEND ERROR]`, resendErr.message);
+    }
+  }
+
   // If live SMTP credentials are provided, send live email through nodemailer
   if (process.env.SMTP_USER && process.env.SMTP_PASS) {
     try {
-      const transportConfig = isGmail
-        ? {
-            service: 'gmail',
-            auth: { user: process.env.SMTP_USER.trim(), pass: process.env.SMTP_PASS.trim() }
-          }
-        : {
-            host: process.env.SMTP_HOST || 'smtp.gmail.com',
-            port: Number(process.env.SMTP_PORT || 465),
-            secure: String(process.env.SMTP_SECURE) === 'true',
-            auth: { user: process.env.SMTP_USER.trim(), pass: process.env.SMTP_PASS.trim() }
-          };
+      const transportConfig = {
+        host: process.env.SMTP_HOST || 'smtp.gmail.com',
+        port: Number(process.env.SMTP_PORT || 465),
+        secure: String(process.env.SMTP_SECURE) !== 'false',
+        auth: { user: process.env.SMTP_USER.trim(), pass: process.env.SMTP_PASS.trim() },
+        connectionTimeout: 10000,
+        greetingTimeout: 10000
+      };
 
       const transporter = nodemailer.createTransport(transportConfig);
 
@@ -269,28 +297,71 @@ app.get('/api/health', (_req,res)=>res.json({status:'ok',service:'Steelcraft API
 
 app.get('/api/test-email', async (req, res) => {
   const recipient = (process.env.ENQUIRY_TO || 'shravanipanchal1408@gmail.com').trim();
+  const resendKey = process.env.RESEND_API_KEY ? process.env.RESEND_API_KEY.trim() : '';
   const smtpUser = process.env.SMTP_USER ? process.env.SMTP_USER.trim() : '';
   const smtpPass = process.env.SMTP_PASS ? process.env.SMTP_PASS.trim() : '';
-  const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
-  const isGmail = smtpHost.includes('gmail.com') || smtpUser.includes('@gmail.com');
 
+  // 1. Test Resend HTTPS API if key is set
+  if (resendKey) {
+    try {
+      const resendFrom = process.env.RESEND_FROM || 'Sanjana Steel Craft <onboarding@resend.dev>';
+      const resendRes = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${resendKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: resendFrom,
+          to: [recipient],
+          subject: `Diagnostic Test from Sanjana Steel Craft via Resend (#${Date.now().toString().slice(-4)})`,
+          text: `Live test via Resend HTTPS API.\nRecipient: ${recipient}\nTimestamp: ${new Date().toISOString()}`,
+          html: `<div style="font-family: Arial; padding: 20px; border: 1px solid #38054B; border-radius: 8px;">
+            <h2 style="color: #38054B;">Resend HTTPS API Test Successful!</h2>
+            <p>Emails from your website are delivering over HTTPS Port 443 with zero port-blocking risk.</p>
+            <p><b>Recipient:</b> ${recipient}<br><b>Timestamp:</b> ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</p>
+          </div>`
+        })
+      });
+      const data = await resendRes.json();
+      if (resendRes.ok) {
+        return res.json({
+          ok: true,
+          method: 'Resend HTTPS API (Port 443)',
+          message: `Email successfully delivered to ${recipient}!`,
+          id: data.id,
+          recipient
+        });
+      } else {
+        return res.status(500).json({
+          ok: false,
+          method: 'Resend HTTPS API',
+          error: data,
+          recipient
+        });
+      }
+    } catch (err) {
+      return res.status(500).json({ ok: false, method: 'Resend HTTPS API', error: err.message });
+    }
+  }
+
+  // 2. Test SMTP
   if (!smtpUser || !smtpPass) {
     return res.status(400).json({
       ok: false,
-      error: 'SMTP_USER or SMTP_PASS environment variable is missing or empty on Render. Please configure them in Render Dashboard -> Environment.',
-      configured_user: smtpUser || '(empty)',
-      configured_recipient: recipient
+      error: 'Neither RESEND_API_KEY nor (SMTP_USER + SMTP_PASS) is configured on Render.',
+      recipient
     });
   }
 
-  const transportConfig = isGmail
-    ? { service: 'gmail', auth: { user: smtpUser, pass: smtpPass } }
-    : {
-        host: smtpHost,
-        port: Number(process.env.SMTP_PORT || 465),
-        secure: String(process.env.SMTP_SECURE) === 'true',
-        auth: { user: smtpUser, pass: smtpPass }
-      };
+  const transportConfig = {
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: Number(process.env.SMTP_PORT || 465),
+    secure: String(process.env.SMTP_SECURE) !== 'false',
+    auth: { user: smtpUser, pass: smtpPass },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000
+  };
 
   try {
     const transporter = nodemailer.createTransport(transportConfig);
@@ -301,16 +372,17 @@ app.get('/api/test-email', async (req, res) => {
       from: mailFrom,
       to: recipient,
       subject: `Diagnostic Live Test from Sanjana Steel Craft (#${Date.now().toString().slice(-4)})`,
-      text: `This is a live diagnostic email verifying that SMTP is working properly on Render.\nSender: ${smtpUser}\nRecipient: ${recipient}\nTimestamp: ${new Date().toISOString()}`,
-      html: `<div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #38054B; border-radius: 8px; max-width: 500px;">
-        <h2 style="color: #38054B; margin-top: 0;">SMTP Live Test Successful!</h2>
-        <p>This email confirms that your live website SMTP on Render is 100% operational.</p>
+      text: `Live test via SMTP.\nSender: ${smtpUser}\nRecipient: ${recipient}\nTimestamp: ${new Date().toISOString()}`,
+      html: `<div style="font-family: Arial; padding: 20px; border: 1px solid #38054B; border-radius: 8px;">
+        <h2 style="color: #38054B;">SMTP Live Test Successful!</h2>
+        <p>This email confirms that direct SMTP on Render is operational.</p>
         <p><b>Sender:</b> ${smtpUser}<br><b>Recipient:</b> ${recipient}<br><b>Timestamp:</b> ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</p>
       </div>`
     });
 
     return res.json({
       ok: true,
+      method: 'SMTP (Port 465 SSL)',
       message: `Test email successfully sent to ${recipient}!`,
       sender: smtpUser,
       recipient,
@@ -320,9 +392,10 @@ app.get('/api/test-email', async (req, res) => {
   } catch (err) {
     return res.status(500).json({
       ok: false,
+      method: 'SMTP (Port 465 SSL)',
       error: err.message,
       code: err.code,
-      response: err.response,
+      note: err.code === 'ETIMEDOUT' ? 'Render free tier blocks raw outbound SMTP ports (25, 465, 587). Using a free Resend API key (RESEND_API_KEY) connects over HTTPS (port 443) and delivers instantly.' : undefined,
       sender: smtpUser,
       recipient
     });
