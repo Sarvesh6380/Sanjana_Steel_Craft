@@ -95,12 +95,12 @@ const managementTeam = [
 ];
 
 const clientPartners = [
-  { name: 'DOKA India Pvt. Ltd.', logo: '/images/clients/doka.svg', role: 'Formwork & OEM Components' },
-  { name: 'Daewoo - TPL JV', logo: '/images/clients/daewoo.svg', role: 'MTHL Sea Link Project' },
+  { name: 'DOKA India Pvt. Ltd.', logo: '/images/clients/doka.jpeg', role: 'Formwork & OEM Components' },
+  { name: 'Daewoo - TPL JV', logo: '/images/clients/daewoo.jpeg', role: 'MTHL Sea Link Project' },
   { name: 'L&T - ECC', logo: '/images/clients/lnt.svg', role: 'Airport & Civil Infrastructure' },
-  { name: 'KEC International', logo: '/images/clients/kec.svg', role: 'Civil & Infrastructure Works' },
+  { name: 'KEC International', logo: '/images/clients/kec.jpeg', role: 'Civil & Infrastructure Works' },
   { name: 'Afcons Infrastructure Ltd.', logo: '/images/clients/afcons.svg', role: 'Metro & Elevated Flyovers' },
-  { name: 'NCC Limited', logo: '/images/clients/ncc.svg', role: 'Pune Metro Rail Works' },
+  { name: 'NCC Limited', logo: '/images/clients/ncc.jpeg', role: 'Pune Metro Rail Works' },
   { name: 'Simplex Infrastructure Ltd.', logo: '/images/clients/simplex.svg', role: 'Metro Line 2B Formwork' },
   { name: 'J.M. Mhatre Infra Pvt. Ltd.', logo: '/images/clients/mhatre.svg', role: 'Highway & Bridge Projects' },
   { name: 'APCO Infratech Pvt. Ltd.', logo: '/images/clients/apco.svg', role: 'Segment Lifters & Formwork' },
@@ -108,7 +108,6 @@ const clientPartners = [
   { name: 'Sterling and Wilson Ltd.', logo: '/images/clients/sterling-wilson.svg', role: 'Engineering & Fabrication' },
   { name: 'Tata Projects Ltd.', logo: '/images/clients/tata-projects.svg', role: 'Urban Infrastructure Systems' },
   { name: 'Tata Power Ltd.', logo: '/images/clients/tata-power.svg', role: 'Power & Heavy Infrastructure' },
-  { name: 'MMRDA', logo: '/images/clients/mmrda.svg', role: 'Mumbai Metro Line 2B & 5' },
   { name: 'STEC', logo: '/images/clients/stec.svg', role: 'Kalwa-Thane Cantilever Bridge' },
   { name: 'DFCCIL', logo: '/images/clients/dfccil.svg', role: 'Kalamboli Flyover Overbridges' },
 ];

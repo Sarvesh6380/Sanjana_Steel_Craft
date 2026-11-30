@@ -51,7 +51,7 @@ const defaults: ServicesContent = {
       subtitle: 'Formwork Systems, Scaffolding & Heavy Civil Fabrication',
       description:
         'Engineered formwork solutions and heavy structural fabrication for India’s critical infrastructure. Precision manufacturing of U-Girder formwork for Metro Line 2B & 5 (approved by MMRDA / GC AYESA), Form Travellers for balanced cantilever bridges, Station Concourse Pier Heads, Pier and Precast Pier Cap moulds, modular Cuplock & Ringlock scaffolding, I-Girder & T-Girder road flyovers (DFCC Kalamboli), and certified OEM Corner Panels & tie rods for Doka India.',
-      image: '/images/services/u-girder-formwork.jpg',
+      image: '/images/services/sanjana-structures.png',
       features: [
         'U-Girder Metro Rail Formwork (MMRDA & GC AYESA Approved)',
         'Form Traveller Systems (Long-span cantilever bridges)',
@@ -67,7 +67,7 @@ const defaults: ServicesContent = {
       subtitle: 'Smart Metering & IoT Utility Infrastructure',
       description:
         'Smart meter installation, IoT-enabled flow and energy measurement systems, digital calibration benches, and complete metering infrastructure for utilities and large industrial facilities across India.',
-      image: 'photo-1581092921461-eab62e97a780',
+      image: '/images/services/sanjana-metering.jpeg',
       features: [
         'Smart Meter Installation & AMI Network Architecture',
         'IoT-Enabled Industrial Flow & Pressure Measurement',

@@ -31,7 +31,7 @@ const defaults: IndustryContent = {
       title: 'Utilities & Smart Metering',
       description:
         'IoT-enabled smart meter deployments, high-accuracy flow measurement benches, and distribution infrastructure for natural gas, water, and electricity utilities.',
-      image: 'photo-1581092921461-eab62e97a780',
+      image: '/images/services/sanjana-metering.jpeg',
     },
     {
       title: 'Industrial & Resource Recovery',
@@ -62,7 +62,11 @@ export default async function Industries() {
               <div
                 className="h-52 bg-cover bg-center"
                 style={{
-                  backgroundImage: `url(https://images.unsplash.com/${x.image}?auto=format&fit=crop&w=900&q=80)`,
+                  backgroundImage: `url(${
+                    x.image.startsWith('/') || x.image.startsWith('http')
+                      ? x.image
+                      : `https://images.unsplash.com/${x.image}?auto=format&fit=crop&w=900&q=80`
+                  })`,
                 }}
               />
               <div className="p-6">
