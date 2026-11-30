@@ -1,4 +1,14 @@
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+const isProduction =
+  process.env.NODE_ENV === 'production' ||
+  (typeof window !== 'undefined' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1');
+
+const DEFAULT_API = isProduction
+  ? 'https://sanjana-steel-craft-backend.onrender.com/api'
+  : 'http://localhost:4000/api';
+
+const API = process.env.NEXT_PUBLIC_API_URL || DEFAULT_API;
 
 export async function api<T = any>(path: string, options: RequestInit = {}, token?: string): Promise<T> {
   const headers = new Headers(options.headers);

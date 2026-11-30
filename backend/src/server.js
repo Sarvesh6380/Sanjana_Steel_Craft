@@ -20,7 +20,15 @@ const app = express();
 
 app.set('trust proxy', 1);
 app.use(helmet());
-app.use(cors({ origin: (process.env.FRONTEND_ORIGIN || 'http://localhost:3000').split(',').map(x=>x.trim()), credentials: true }));
+const allowedOrigins = Array.from(new Set([
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'https://sanjanasteelcraft.in',
+  'https://www.sanjanasteelcraft.in',
+  'https://sanjanasteelcraftfrontend.vercel.app',
+  ...(process.env.FRONTEND_ORIGIN || '').split(',').map(x => x.trim()).filter(Boolean)
+]));
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 app.use('/api', rateLimit({ windowMs: 15*60*1000, limit: 180, standardHeaders: true, legacyHeaders: false }));
 
