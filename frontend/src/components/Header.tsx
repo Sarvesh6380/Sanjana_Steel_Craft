@@ -12,10 +12,18 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="Sanjana Steel Craft home">
-          <span className="brand-mark" aria-hidden="true">S</span>
-          <span>
-            <strong>SANJANA</strong>
-            <small>STEEL CRAFT</small>
+          <img
+            src="/images/logo.png"
+            alt="Sanjana Steel Craft"
+            className="h-10 w-auto object-contain rounded-sm"
+          />
+          <span className="flex flex-col">
+            <strong className="text-xl font-black tracking-wider text-[#FFB800] leading-none">
+              SANJANA
+            </strong>
+            <small className="text-[10px] font-bold tracking-[0.24em] text-[#E8E2F0] mt-1 leading-none">
+              STEEL CRAFT
+            </small>
           </span>
         </Link>
         <button

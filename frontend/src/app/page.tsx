@@ -4,21 +4,21 @@ import { getSiteContent } from '@/lib/server-content';
 const capabilities = [
   {
     number: '01',
-    title: 'Safety Screening',
+    title: 'Safety Screen',
     copy: 'High-rise perimeter safety screens, modular climbing screens, heavy-duty debris containment, and certified edge fall-arrest protection systems.',
     image: '/images/services/scaffolding-systems.png',
     href: '/services#safety-screening',
   },
   {
     number: '02',
-    title: 'Sanjana Structures',
+    title: 'Formwork / Heavy Structure',
     copy: 'U-Girder metro formwork (MMRDA approved), Form Travellers, modular scaffolding, flyover girders (DFCC), and certified Doka OEM formwork components.',
     image: '/images/services/sanjana-structures.png',
     href: '/services#structures',
   },
   {
     number: '03',
-    title: 'Sanjana Metering',
+    title: 'Smart Metering',
     copy: 'Smart meter installation, IoT-enabled flow measurement, digital calibration benches, and telemetry infrastructure for utilities.',
     image: '/images/services/sanjana-metering.jpeg',
     href: '/services#metering',
@@ -28,9 +28,9 @@ const capabilities = [
 const clientPartners = [
   { name: 'DOKA India Pvt. Ltd.', logo: '/images/clients/doka.jpeg', role: 'Formwork & OEM Components' },
   { name: 'Daewoo - TPL JV', logo: '/images/clients/daewoo.jpeg', role: 'MTHL Sea Link Project' },
-  { name: 'L&T - ECC', logo: '/images/clients/lnt.svg', role: 'Airport & Civil Infrastructure' },
+  { name: 'L&T - ECC', logo: '/images/clients/lnt.jpeg', role: 'Airport & Civil Infrastructure' },
   { name: 'KEC International', logo: '/images/clients/kec.jpeg', role: 'Civil & Infrastructure Works' },
-  { name: 'Afcons Infrastructure Ltd.', logo: '/images/clients/afcons.svg', role: 'Metro & Elevated Flyovers' },
+  { name: 'Afcons Infrastructure Ltd.', logo: '/images/clients/afcons.jpeg', role: 'Metro & Elevated Flyovers' },
   { name: 'NCC Limited', logo: '/images/clients/ncc.jpeg', role: 'Pune Metro Rail Works' },
   { name: 'Simplex Infrastructure Ltd.', logo: '/images/clients/simplex.svg', role: 'Metro Line 2B Formwork' },
   { name: 'J.M. Mhatre Infra Pvt. Ltd.', logo: '/images/clients/mhatre.svg', role: 'Highway & Bridge Projects' },
@@ -47,7 +47,7 @@ export default async function Home() {
   const homeContent = await getSiteContent('home', {
     eyebrow: 'ENGINEERED FOR EVERY HEIGHT',
     headline: 'Quality. Strength. Trust.',
-    description: 'Integrated engineering solutions across safety screening, heavy structures, and smart metering — built around the demands of India’s infrastructure.',
+    description: 'Integrated engineering solutions across safety screen, heavy structure, and smart metering — built around the demands of India’s infrastructure.',
   });
 
   return (
@@ -89,7 +89,7 @@ export default async function Home() {
           </div>
           <div>
             <p className="section-intro text-justify">
-              From high-rise perimeter safety screening to critical metro formwork and smart metering infrastructure — we deliver integrated engineering solutions built around your project needs.
+              From high-rise perimeter safety screen to critical metro formwork and smart metering infrastructure — we deliver integrated engineering solutions built around your project needs.
             </p>
             <Link className="text-link" href="/services">
               Discover our divisions <span aria-hidden="true">→</span>

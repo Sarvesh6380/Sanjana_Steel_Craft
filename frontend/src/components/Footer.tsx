@@ -8,7 +8,7 @@ export default async function Footer() {
   const [company, contact] = await Promise.all([
     getSiteContent<FooterCompany>('company', {
       name: 'Sanjana Steel Craft',
-      tagline: 'Integrated engineering solutions across safety screening, heavy structures, and smart metering divisions.',
+      tagline: 'Integrated engineering solutions across safety screen, heavy structure, and smart metering.',
     }),
     getSiteContent<FooterContact>('contact', {}),
   ]);
@@ -18,6 +18,11 @@ export default async function Footer() {
       <div className="container footer-grid">
         <div>
           <div className="footer-brand">
+            <img
+              src="/images/logo.png"
+              alt="Sanjana Steel Craft"
+              className="h-10 w-auto object-contain mb-3"
+            />
             SANJANA <span>STEEL CRAFT</span>
           </div>
           <p className="footer-tagline">{company.tagline}</p>
@@ -25,18 +30,16 @@ export default async function Footer() {
         <div>
           <h3>Divisions</h3>
           <div className="footer-links">
-            <Link href="/services#safety-screening">Safety Screening</Link>
-            <Link href="/services#structures">Sanjana Structures</Link>
-            <Link href="/services#metering">Sanjana Metering</Link>
+            <Link href="/services#safety-screening">Safety Screen</Link>
+            <Link href="/services#structures">Formwork / Heavy Structure</Link>
+            <Link href="/services#metering">Smart Metering</Link>
           </div>
         </div>
         <div>
           <h3>Company</h3>
           <div className="footer-links">
             <Link href="/about">About Us</Link>
-            <Link href="/services">Divisions &amp; Services</Link>
-            <Link href="/about#projects">Landmark Projects</Link>
-            <Link href="/quality">Quality &amp; Standards</Link>
+            <Link href="/services">Services</Link>
             <Link href="/contact">Contact Us</Link>
           </div>
         </div>

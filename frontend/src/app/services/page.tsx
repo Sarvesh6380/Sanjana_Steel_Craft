@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { getSiteContent } from '@/lib/server-content';
 
 export const metadata: Metadata = {
-  title: 'Our Divisions | Sanjana Steel Craft',
+  title: 'Our Services & Divisions | Sanjana Steel Craft',
   description:
-    'Safety Screening (High-Rise Perimeter Protection), Sanjana Structures (Formwork & Scaffolding), and Sanjana Metering (Smart Utility IoT).',
+    'Safety Screen (High-Rise Perimeter Protection), Formwork / Heavy Structure, and Smart Metering (Smart Utility IoT).',
 };
 
 type Service = {
@@ -26,13 +26,13 @@ type ServicesContent = Record<string, unknown> & {
 
 const defaults: ServicesContent = {
   eyebrow: 'OUR THREE DIVISIONS',
-  title: 'Safety Screening · Structures · Metering',
+  title: 'Safety Screen · Formwork / Heavy Structure · Smart Metering',
   intro:
-    'Integrated engineering solutions across high-rise safety screening, heavy formwork manufacturing, and smart utility metering infrastructure.',
+    'Integrated engineering solutions across high-rise safety screen, heavy formwork manufacturing, and smart utility metering infrastructure.',
   items: [
     {
       id: 'safety-screening',
-      title: 'Safety Screening',
+      title: 'Safety Screen',
       subtitle: 'High-Rise Perimeter Screens, Scaffolding & Fall Protection',
       description:
         'Engineered perimeter safety screens and modular climbing protection systems designed for high-rise towers and demanding infrastructure projects. Built to protect site personnel and the public from falling debris while enabling uninterrupted, weather-resilient high-altitude construction.',
@@ -47,13 +47,13 @@ const defaults: ServicesContent = {
     },
     {
       id: 'structures',
-      title: 'Sanjana Structures',
+      title: 'Formwork / Heavy Structure',
       subtitle: 'Formwork Systems, Scaffolding & Heavy Civil Fabrication',
       description:
-        'Engineered formwork solutions and heavy structural fabrication for India’s critical infrastructure. Precision manufacturing of U-Girder formwork for Metro Line 2B & 5 (approved by MMRDA / GC AYESA), Form Travellers for balanced cantilever bridges, Station Concourse Pier Heads, Pier and Precast Pier Cap moulds, modular Cuplock & Ringlock scaffolding, I-Girder & T-Girder road flyovers (DFCC Kalamboli), and certified OEM Corner Panels & tie rods for Doka India.',
+        'Engineered formwork solutions and heavy structural fabrication for India’s critical infrastructure. Precision manufacturing of U-Girder formwork for Metro Line 2B & 5 (approved by GC AYESA), Form Travellers for balanced cantilever bridges, Station Concourse Pier Heads, Pier and Precast Pier Cap moulds, modular Cuplock & Ringlock scaffolding, I-Girder & T-Girder road flyovers (DFCC Kalamboli), and certified OEM Corner Panels & tie rods for Doka India.',
       image: '/images/services/sanjana-structures.png',
       features: [
-        'U-Girder Metro Rail Formwork (MMRDA & GC AYESA Approved)',
+        'U-Girder Metro Rail Formwork (GC AYESA Approved)',
         'Form Traveller Systems (Long-span cantilever bridges)',
         'Modular Cuplock & Ringlock Scaffolding Systems',
         'I-Girder & T-Girder Road Flyovers (DFCC Kalamboli & MTHL)',
@@ -63,7 +63,7 @@ const defaults: ServicesContent = {
     },
     {
       id: 'metering',
-      title: 'Sanjana Metering',
+      title: 'Smart Metering',
       subtitle: 'Smart Metering & IoT Utility Infrastructure',
       description:
         'Smart meter installation, IoT-enabled flow and energy measurement systems, digital calibration benches, and complete metering infrastructure for utilities and large industrial facilities across India.',

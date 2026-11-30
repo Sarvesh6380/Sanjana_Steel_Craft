@@ -155,9 +155,9 @@ export default function EnquiryForm({
         Division / Scope *
         <select name="division" required className="field mt-2">
           <option value="">Select a division / scope</option>
-          <option value="Safety Screening">Safety Screening (High-Rise Perimeter &amp; Fall Protection)</option>
-          <option value="Sanjana Structures">Sanjana Structures (Formwork &amp; Heavy Infrastructure)</option>
-          <option value="Sanjana Metering">Sanjana Metering (Smart Meters &amp; IoT Box Solutions)</option>
+          <option value="Safety Screen">Safety Screen (High-Rise Perimeter &amp; Fall Protection)</option>
+          <option value="Formwork / Heavy Structure">Formwork / Heavy Structure (Formwork &amp; Heavy Infrastructure)</option>
+          <option value="Smart Metering">Smart Metering (Smart Meters &amp; IoT Solutions)</option>
           <option value="Custom Steel Fabrication">Custom Steel Fabrication / OEM Technical Consultation</option>
         </select>
       </label>
