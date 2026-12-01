@@ -96,20 +96,20 @@ const managementTeam = [
 
 const clientPartners = [
   { name: 'DOKA India Pvt. Ltd.', logo: '/images/clients/doka.jpeg', role: 'Formwork & OEM Components' },
-  { name: 'Daewoo - TPL JV', logo: '/images/clients/daewoo.jpeg', role: 'MTHL Sea Link Project' },
-  { name: 'L&T - ECC', logo: '/images/clients/lnt.jpeg', role: 'Airport & Civil Infrastructure' },
-  { name: 'KEC International', logo: '/images/clients/kec.jpeg', role: 'Civil & Infrastructure Works' },
-  { name: 'Afcons Infrastructure Ltd.', logo: '/images/clients/afcons.jpeg', role: 'Metro & Elevated Flyovers' },
-  { name: 'NCC Limited', logo: '/images/clients/ncc.jpeg', role: 'Pune Metro Rail Works' },
-  { name: 'Simplex Infrastructure Ltd.', logo: '/images/clients/simplex.svg', role: 'Metro Line 2B Formwork' },
-  { name: 'J.M. Mhatre Infra Pvt. Ltd.', logo: '/images/clients/mhatre.svg', role: 'Highway & Bridge Projects' },
-  { name: 'APCO Infratech Pvt. Ltd.', logo: '/images/clients/apco.svg', role: 'Segment Lifters & Formwork' },
-  { name: 'Blue Star Ltd.', logo: '/images/clients/bluestar.svg', role: 'TBEA Industrial Infrastructure' },
-  { name: 'Sterling and Wilson Ltd.', logo: '/images/clients/sterling-wilson.svg', role: 'Engineering & Fabrication' },
-  { name: 'Tata Projects Ltd.', logo: '/images/clients/tata-projects.svg', role: 'Urban Infrastructure Systems' },
-  { name: 'Tata Power Ltd.', logo: '/images/clients/tata-power.svg', role: 'Power & Heavy Infrastructure' },
+  { name: 'Daewoo - TPL JV', logo: '/images/clients/daewoo.png', role: 'MTHL Sea Link Project' },
+  { name: 'L&T - ECC', logo: '/images/clients/lnt.png', role: 'Airport & Civil Infrastructure' },
+  { name: 'KEC International', logo: '/images/clients/kec.png', role: 'Civil & Infrastructure Works' },
+  { name: 'Afcons Infrastructure Ltd.', logo: '/images/clients/afcons.png', role: 'Metro & Elevated Flyovers' },
+  { name: 'NCC Limited', logo: '/images/clients/ncc.png', role: 'Pune Metro Rail Works' },
+  { name: 'Simplex Infrastructure Ltd.', logo: '/images/clients/simplex.png', role: 'Metro Line 2B Formwork' },
+  { name: 'J.M. Mhatre Infra Pvt. Ltd.', logo: '/images/clients/mhatre.png', role: 'Highway & Bridge Projects' },
+  { name: 'APCO Infratech Pvt. Ltd.', logo: '/images/clients/apco.png', role: 'Segment Lifters & Formwork' },
+  { name: 'Blue Star Ltd.', logo: '/images/clients/bluestar.png', role: 'TBEA Industrial Infrastructure' },
+  { name: 'Sterling and Wilson Ltd.', logo: '/images/clients/sterling-wilson.png', role: 'Engineering & Fabrication' },
+  { name: 'Tata Projects Ltd.', logo: '/images/clients/tata-projects.png', role: 'Urban Infrastructure Systems' },
+  { name: 'Tata Power Ltd.', logo: '/images/clients/tata-power.png', role: 'Power & Heavy Infrastructure' },
   { name: 'STEC', logo: '/images/clients/stec.svg', role: 'Kalwa-Thane Cantilever Bridge' },
-  { name: 'DFCCIL', logo: '/images/clients/dfccil.svg', role: 'Kalamboli Flyover Overbridges' },
+  { name: 'DFCCIL', logo: '/images/clients/dfccil.png', role: 'Kalamboli Flyover Overbridges' },
 ];
 
 const certifications = [
