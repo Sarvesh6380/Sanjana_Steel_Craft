@@ -108,7 +108,7 @@ const clientPartners = [
   { name: 'Sterling and Wilson Ltd.', logo: '/images/clients/sterling-wilson.png', role: 'Engineering & Fabrication' },
   { name: 'Tata Projects Ltd.', logo: '/images/clients/tata-projects.png', role: 'Urban Infrastructure Systems' },
   { name: 'Tata Power Ltd.', logo: '/images/clients/tata-power.png', role: 'Power & Heavy Infrastructure' },
-  { name: 'STEC', logo: '/images/clients/stec.svg', role: 'Kalwa-Thane Cantilever Bridge' },
+  { name: 'STEC', logo: '/images/clients/stec.png', role: 'Kalwa-Thane Cantilever Bridge' },
   { name: 'DFCCIL', logo: '/images/clients/dfccil.png', role: 'Kalamboli Flyover Overbridges' },
 ];
 
